@@ -5,7 +5,7 @@ FROM {{ ref('fct_trips') }} AS f INNER JOIN {{ ref('dim_zone') }} AS p
 ON f.pickup_location_uid = p.id
 GROUP BY 1,2)
 
-SELECT f.*, p.borough AS pickup_borough, (fare_per_mile - mean_fpm)/NULLIF(stddev_fpm, 0) AS fare_per_mile_zscore
+SELECT f.*, p.borough AS pickup_borough, stddev_fpm, (fare_per_mile - mean_fpm)/NULLIF(stddev_fpm, 0) AS fare_per_mile_zscore
 FROM {{ ref('fct_trips') }} AS f INNER JOIN {{ ref('dim_zone') }} AS p
 ON f.pickup_location_uid = p.id
 INNER JOIN stats AS s
